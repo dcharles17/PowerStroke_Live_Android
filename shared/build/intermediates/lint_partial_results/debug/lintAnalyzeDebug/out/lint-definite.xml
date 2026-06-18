@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.13.2" type="incidents">
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:shared*debug*MAIN*sourceProvider*0*javaDir*0}/com/powerstrokelive/app/shared/diagnostics/DtcDecoder.kt"
+            line="86"
+            column="20"
+            startOffset="2754"
+            endLine="86"
+            endColumn="98"
+            endOffset="2832"/>
+    </incident>
+
+</incidents>

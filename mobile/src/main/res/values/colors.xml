@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base colors -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Primary colors - Dark theme for automotive aesthetic -->
+    <color name="primary">#FF1E88E5</color>
+    <color name="primary_dark">#FF1565C0</color>
+    <color name="secondary">#FFFFB74D</color>
+
+    <!-- Background colors - Dark for dashboard -->
+    <color name="background">#FF121212</color>
+    <color name="on_background">#FFFFFFFF</color>
+
+    <!-- Surface colors -->
+    <color name="surface">#FF1E1E1E</color>
+    <color name="on_surface">#FFFFFFFF</color>
+
+    <!-- Sensor status colors -->
+    <color name="status_normal">#FFFFFFFF</color>
+    <color name="status_warning">#FFFFB74D</color>
+    <color name="status_critical">#FFF44336</color>
+    <color name="status_regen">#FFFFB74D</color>
+    <color name="status_error">#FF757575</color>
+
+    <!-- Error color -->
+    <color name="error">#FFF44336</color>
+</resources>

@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.PowerstrokeLive" parent="android:Theme.Material.NoActionBar" />
+</resources>

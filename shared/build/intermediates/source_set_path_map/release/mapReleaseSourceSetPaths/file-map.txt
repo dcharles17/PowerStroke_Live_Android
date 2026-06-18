@@ -1,0 +1,13 @@
+com.powerstrokelive.app.shared-datastore-core-release-0 /Users/dilloncharles/.gradle/caches/8.13/transforms/32ece448d1d649523844d6346b7d414f/transformed/datastore-core-release/res
+com.powerstrokelive.app.shared-annotation-experimental-1.1.0-1 /Users/dilloncharles/.gradle/caches/8.13/transforms/6116507357327fb730c84a3d880c4766/transformed/annotation-experimental-1.1.0/res
+com.powerstrokelive.app.shared-datastore-release-2 /Users/dilloncharles/.gradle/caches/8.13/transforms/7554aa7341a837f4c7da4ce316dca360/transformed/datastore-release/res
+com.powerstrokelive.app.shared-media-1.6.0-3 /Users/dilloncharles/.gradle/caches/8.13/transforms/daab87d60e7b2dd967013cdbbe3d2775/transformed/media-1.6.0/res
+com.powerstrokelive.app.shared-core-1.6.0-4 /Users/dilloncharles/.gradle/caches/8.13/transforms/f4ba99cd1cf8c0e4e94dfcd46b2f511b/transformed/core-1.6.0/res
+com.powerstrokelive.app.shared-pngs-5 /Users/dilloncharles/Developer/PowerStroke_Live/shared/build/generated/res/pngs/release
+com.powerstrokelive.app.shared-resValues-6 /Users/dilloncharles/Developer/PowerStroke_Live/shared/build/generated/res/resValues/release
+com.powerstrokelive.app.shared-updated_navigation_xml-7 /Users/dilloncharles/Developer/PowerStroke_Live/shared/build/generated/updated_navigation_xml/release
+com.powerstrokelive.app.shared-mergeReleaseResources-8 /Users/dilloncharles/Developer/PowerStroke_Live/shared/build/intermediates/incremental/release/mergeReleaseResources/merged.dir
+com.powerstrokelive.app.shared-mergeReleaseResources-9 /Users/dilloncharles/Developer/PowerStroke_Live/shared/build/intermediates/incremental/release/mergeReleaseResources/stripped.dir
+com.powerstrokelive.app.shared-release-10 /Users/dilloncharles/Developer/PowerStroke_Live/shared/build/intermediates/merged_res/release/mergeReleaseResources
+com.powerstrokelive.app.shared-main-11 /Users/dilloncharles/Developer/PowerStroke_Live/shared/src/main/res
+com.powerstrokelive.app.shared-release-12 /Users/dilloncharles/Developer/PowerStroke_Live/shared/src/release/res

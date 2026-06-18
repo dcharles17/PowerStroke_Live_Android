@@ -1,0 +1,2 @@
+com.powerstrokelive.app.shared
+xml automotive_app_desc

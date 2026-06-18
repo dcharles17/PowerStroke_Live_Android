@@ -1,0 +1,113 @@
+syntax = "proto3";
+
+option java_package = "com.powerstrokelive.app.shared.proto";
+option java_multiple_files = true;
+
+package powerstrokelive;
+
+// User preferences for the Powerstroke Live app
+message AppPreferences {
+  // Unit system preference
+  UnitSystem unit_system = 1;
+
+  // Last connected OBD device address for auto-reconnect
+  string last_device_address = 2;
+
+  // Last connected device name (for display)
+  string last_device_name = 3;
+
+  // Haptic feedback enabled
+  bool haptic_feedback_enabled = 4;
+
+  // App version when preferences were last updated (for migrations)
+  int32 preferences_version = 5;
+
+  // Selected sensors for dashboard (future feature)
+  // Stored as sensor ID names (e.g., "OIL_TEMP", "COOLANT_TEMP")
+  repeated string selected_sensors = 6;
+
+  // Dashboard sensor order (indices into selected_sensors)
+  repeated int32 sensor_order = 7;
+
+  // Custom alert thresholds (Pro feature)
+  map<string, AlertThresholds> custom_thresholds = 8;
+
+  // Pro tier subscription status
+  bool is_pro_user = 9;
+
+  // Last time preferences were updated (epoch milliseconds)
+  int64 last_updated = 10;
+
+  // Alert notification settings (Pro feature)
+  AlertNotificationSettings alert_settings = 11;
+
+  // Auto-start trip logging on OBD connection (Pro feature)
+  // Default: true
+  bool auto_start_trips = 12;
+
+  // Vehicle profiles (Pro feature)
+  repeated VehicleProfile vehicles = 13;
+
+  // Active vehicle ID (Pro feature)
+  string active_vehicle_id = 14;
+}
+
+// Vehicle profile for multi-vehicle support
+message VehicleProfile {
+  // Unique identifier (UUID)
+  string id = 1;
+
+  // User-friendly nickname (e.g., "My F-350")
+  string nickname = 2;
+
+  // Vehicle details
+  string make = 3;    // e.g., "Ford"
+  string model = 4;   // e.g., "F-350 Super Duty"
+  string year = 5;    // e.g., "2020"
+  string vin = 6;     // Optional VIN
+
+  // Timestamps
+  int64 created_at = 7;
+  int64 last_used = 8;
+
+  // Auto-detected supported sensors (sensor ID names)
+  repeated string supported_sensor_ids = 9;
+
+  // Custom dashboard layout ID (links to DashboardLayout)
+  string custom_layout_id = 10;
+
+  // Per-vehicle custom alert thresholds
+  map<string, AlertThresholds> custom_thresholds = 11;
+}
+
+// Alert notification settings
+message AlertNotificationSettings {
+  // Whether alert notifications are globally enabled
+  bool notifications_enabled = 1;
+
+  // Cooldown period in minutes to prevent notification spam
+  // Default: 5 minutes
+  int32 cooldown_minutes = 2;
+
+  // List of sensor IDs that are temporarily muted
+  repeated string muted_sensors = 3;
+}
+
+// Unit system enumeration
+enum UnitSystem {
+  UNIT_SYSTEM_UNSPECIFIED = 0;
+  IMPERIAL = 1;  // Fahrenheit, PSI
+  METRIC = 2;    // Celsius, kPa
+}
+
+// Alert thresholds for a specific sensor
+message AlertThresholds {
+  // Warning threshold (yellow)
+  double warning_threshold = 1;
+
+  // Critical threshold (red)
+  double critical_threshold = 2;
+
+  // Whether this sensor should trigger alerts
+  bool alerts_enabled = 3;
+}

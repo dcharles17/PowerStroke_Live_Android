@@ -1,0 +1,144 @@
+syntax = "proto3";
+
+option java_package = "com.powerstrokelive.app.shared.proto";
+option java_multiple_files = true;
+
+package powerstrokelive;
+
+// Diagnostic Trouble Code (DTC) storage
+message DiagnosticsData {
+  // Current DTCs (last scan)
+  DiagnosticScan current_scan = 1;
+
+  // DTC history (last 50 scans)
+  repeated DiagnosticScan scan_history = 2;
+
+  // Max history entries
+  int32 max_history = 3;  // Default: 50
+}
+
+// Single diagnostic scan session
+message DiagnosticScan {
+  // Scan metadata
+  string scan_id = 1;  // UUID
+  int64 timestamp = 2;
+  string vehicle_id = 3;  // Optional link to vehicle profile
+
+  // MIL (Malfunction Indicator Lamp) status
+  bool mil_on = 4;  // Check Engine Light status
+
+  // DTC counts
+  int32 confirmed_dtc_count = 5;
+  int32 pending_dtc_count = 6;
+
+  // Confirmed DTCs (Mode 03)
+  repeated DiagnosticTroubleCode confirmed_dtcs = 7;
+
+  // Pending DTCs (Mode 07)
+  repeated DiagnosticTroubleCode pending_dtcs = 8;
+
+  // Permanent DTCs (Mode 0A) - emission-related, cannot be cleared
+  repeated DiagnosticTroubleCode permanent_dtcs = 9;
+
+  // Readiness monitors status (Mode 01 PID 01)
+  ReadinessMonitors readiness = 10;
+
+  // Was this scan followed by a clear?
+  bool codes_cleared_after = 11;
+  int64 cleared_at = 12;
+}
+
+// Individual Diagnostic Trouble Code
+message DiagnosticTroubleCode {
+  // Raw code (e.g., "P0420")
+  string code = 1;
+
+  // Human-readable description
+  string description = 2;
+
+  // DTC type prefix
+  DTCType type = 3;
+
+  // Freeze frame data (Mode 02) - snapshot when code was set
+  FreezeFrameData freeze_frame = 4;
+}
+
+// DTC type enumeration
+enum DTCType {
+  DTC_TYPE_UNSPECIFIED = 0;
+  POWERTRAIN = 1;      // P codes - engine/transmission
+  CHASSIS = 2;         // C codes - ABS, suspension
+  BODY = 3;            // B codes - airbags, climate
+  NETWORK = 4;         // U codes - communication
+}
+
+// Freeze frame data - sensor values when DTC was set
+message FreezeFrameData {
+  // Timestamp when freeze frame was captured
+  int64 timestamp = 1;
+
+  // Sensor values at time of fault
+  map<string, double> sensor_values = 2;  // sensorId -> value
+
+  // Fuel system status
+  string fuel_system_status = 3;
+
+  // Calculated engine load
+  double engine_load = 4;
+
+  // Engine coolant temp
+  double coolant_temp = 5;
+
+  // Short term fuel trim
+  double short_fuel_trim = 6;
+
+  // Long term fuel trim
+  double long_fuel_trim = 7;
+
+  // Intake manifold pressure
+  double intake_pressure = 8;
+
+  // Engine RPM
+  double rpm = 9;
+
+  // Vehicle speed
+  double speed = 10;
+
+  // Timing advance
+  double timing_advance = 11;
+
+  // Intake air temperature
+  double intake_air_temp = 12;
+
+  // MAF air flow rate
+  double maf_rate = 13;
+
+  // Throttle position
+  double throttle_position = 14;
+}
+
+// Emission system readiness monitors
+message ReadinessMonitors {
+  // Overall readiness
+  bool all_monitors_ready = 1;
+
+  // Individual monitor status (true = complete/ready)
+  bool misfire_monitor = 2;
+  bool fuel_system_monitor = 3;
+  bool components_monitor = 4;
+  bool catalyst_monitor = 5;
+  bool heated_catalyst_monitor = 6;
+  bool evap_system_monitor = 7;
+  bool secondary_air_monitor = 8;
+  bool ac_refrigerant_monitor = 9;
+  bool oxygen_sensor_monitor = 10;
+  bool oxygen_sensor_heater_monitor = 11;
+  bool egr_system_monitor = 12;
+
+  // Diesel-specific monitors
+  bool nmhc_catalyst_monitor = 13;      // NMHC = Non-Methane HydroCarbon
+  bool nox_scr_monitor = 14;            // NOx/SCR aftertreatment
+  bool boost_pressure_monitor = 15;
+  bool exhaust_gas_sensor_monitor = 16;
+  bool pm_filter_monitor = 17;          // Particulate Matter filter
+}

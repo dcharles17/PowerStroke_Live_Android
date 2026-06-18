@@ -1,0 +1,34 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.powerstrokelive.app.shared-mergeReleaseResources-6:/values-sk/values-sk.xml",
+            "map": [
+                {
+                    "source": "/Users/dilloncharles/.gradle/caches/8.13/transforms/f4ba99cd1cf8c0e4e94dfcd46b2f511b/transformed/core-1.6.0/res/values-sk/values-sk.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "100",
+                        "endOffsets": "151"
+                    }
+                }
+            ]
+        },
+        {
+            "outputFile": "com.powerstrokelive.app.shared-release-8:/values-sk/values-sk.xml",
+            "map": [
+                {
+                    "source": "/Users/dilloncharles/.gradle/caches/8.13/transforms/f4ba99cd1cf8c0e4e94dfcd46b2f511b/transformed/core-1.6.0/res/values-sk/values-sk.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "100",
+                        "endOffsets": "151"
+                    }
+                }
+            ]
+        }
+    ]
+}

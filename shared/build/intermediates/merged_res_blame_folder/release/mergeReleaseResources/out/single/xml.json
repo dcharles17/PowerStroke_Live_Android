@@ -1,0 +1,6 @@
+[
+    {
+        "merged": "com.powerstrokelive.app.shared-release-8:/xml/automotive_app_desc.xml",
+        "source": "com.powerstrokelive.app.shared-main-9:/xml/automotive_app_desc.xml"
+    }
+]

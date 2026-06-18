@@ -1,0 +1,97 @@
+syntax = "proto3";
+
+option java_package = "com.powerstrokelive.app.shared.proto";
+option java_multiple_files = true;
+
+package powerstrokelive;
+
+// Container for all trip logs
+message TripLogsPreferences {
+  // List of all trip logs (most recent first)
+  repeated TripLog trips = 1;
+
+  // Maximum number of trips to retain (default: 100)
+  int32 max_trips = 2;
+}
+
+// Individual trip log
+message TripLog {
+  // Unique identifier (UUID)
+  string id = 1;
+
+  // Timestamps (epoch milliseconds)
+  int64 start_time = 2;
+  int64 end_time = 3;
+  double duration_minutes = 4;
+
+  // Max values recorded during trip
+  double max_speed = 5;
+  double max_rpm = 6;
+  double max_coolant_temp = 7;
+  double max_oil_temp = 8;
+  double max_boost = 9;
+  double max_egt = 10;
+  double max_intake_air_temp = 11;
+  double max_trans_temp = 12;
+
+  // Average values
+  double avg_speed = 13;
+  double avg_rpm = 14;
+  double avg_coolant_temp = 15;
+  double avg_oil_temp = 16;
+  double avg_boost = 17;
+
+  // Context
+  string vehicle_id = 18;  // Links to VehicleProfile (Phase 4)
+  string obd_device_name = 19;
+
+  // DEPRECATED: Raw snapshots replaced by sensor_min/max/avg_values maps
+  // Kept for backwards compatibility with existing trip data
+  repeated TelemetrySnapshot snapshots = 20;
+
+  // Alert events that occurred during trip
+  repeated AlertEvent alert_events = 21;
+
+  // Trip statistics
+  int32 snapshot_count = 22;
+  int32 alert_count = 23;
+
+  // Which sensors were logged for this trip (from dashboard layout)
+  // e.g., ["OIL_TEMP", "COOLANT_TEMP", "BOOST", "EGT_POST_TURBO"]
+  repeated string logged_sensor_ids = 24;
+
+  // Dynamic per-sensor statistics (works with any sensor)
+  // Key: sensor ID (e.g., "OIL_TEMP", "BOOST")
+  // Value: min/max/avg value for that sensor during the trip
+  map<string, double> sensor_min_values = 25;
+  map<string, double> sensor_max_values = 26;
+  map<string, double> sensor_avg_values = 27;
+
+  // Number of readings used to calculate averages
+  int32 reading_count = 28;
+}
+
+// Alert event that occurred during trip
+message AlertEvent {
+  // Timestamp (epoch milliseconds)
+  int64 timestamp = 1;
+
+  // Sensor that triggered the alert
+  string sensor_id = 2;
+
+  // Alert severity ("WARNING" or "CRITICAL")
+  string severity = 3;
+
+  // Sensor value when alert triggered
+  double value = 4;
+
+  // Threshold that was exceeded
+  double threshold = 5;
+}
+
+// DEPRECATED: Kept for backwards compatibility with existing trip data
+// New trips use sensor_min/max/avg_values maps instead
+message TelemetrySnapshot {
+  int64 timestamp = 1;
+  map<string, double> sensor_values = 2;
+}

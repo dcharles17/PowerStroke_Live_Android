@@ -1,0 +1,11 @@
+<resources>
+    <!--
+        Dark theme variant (not used since Compose handles theming).
+        Keeping minimal to avoid build errors.
+    -->
+    <style name="Theme.PowerstrokeLive" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:windowBackground">@color/background</item>
+    </style>
+</resources>

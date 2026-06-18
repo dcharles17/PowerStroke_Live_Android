@@ -1,0 +1,70 @@
+# Torque example plugin file definition,,,,,,,,
+#,,,,,,,,
+# Notes: All 'text' strings should be enclosed by quotes.,,,,,,,,
+#        Equations must be fully bracketed,otherwise calculation order may be 'wrong'.,F,C,,,,,
+#,,,,,,,,
+# Format:,,,,,,,,
+#   Name,,,,,,,,
+#   Name,ShortName,ModeAndPID,Equation,Min,Max,Units,Header,
+#,,,,,,,,
+#   Header can be the address of the ECU you want to talk to (which is of course different on CAN vs ISO systems). Most of the time this should be left to 'Auto' or blank,,,,,,,,
+#    it can also be 'Auto',or 'TCM',ABS',SRS',INS' for torque to talk to that paticular system on any protocol (according to SAE documentation),,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+# An example line(obfuscation is up to you at this point),,,,,,,,
+Name,ShortName,ModeAndPID,Equation,Min,Max,Units,Header,Scale
+ABS Wheel Speed RFW,WS RFW,222b06,A,0,100,KM/H,ABS,x1
+ABS Wheel Speed LFW,WS LFW,222b07,A,0,100,KM/H,ABS,x1
+ABS Wheel Speed RRW,WS RRW,222b08,A,0,100,KM/H,ABS,x1
+ABS Wheel Speed LRW,WS LRW,222b09,A,0,100,KM/H,ABS,x1
+Accelerator Pedal Position E 6.7L,APP E 6.7L,4A,(A-20)*1.22,0,100,%,7.00E+00,x1
+Alternator 1 Monitor 6.7L,GEN MON,220378,((A*256)+B)*(100/32767),0,100,%,7.00E+00,x1
+Alternator 2 Monitor 6.7L,GEN2 MON,220455,((A*256)+B)*(100/32767),0,100,%,7.00E+00,x1
+Ambient Air Temperature C 6.7L,Air Temp C,22F446,A-40,0,100,C,7.00E+00,x1
+Boost 6.7L,Boost 6.7L,187,((((B*256)+C)*0.00393)+2.25)-Baro(),0,40,psi,7.00E+00,x1
+CYL 1 Fuel Balance Correction 6.7L,FBC 1,22098A,(((SIGNED(B)<16)+(C<8)+D)/128)/1000,0,100,MG,7.00E+00,x1
+CYL 2 Fuel Balance Correction 6.7L,FBC 2,22098B,(((SIGNED(B)<16)+(C<8)+D)/128)/1000,0,100,MG,7.00E+00,x1
+CYL 3 Fuel Balance Correction 6.7L,FBC 3,22098C,(((SIGNED(B)<16)+(C<8)+D)/128)/1000,0,100,MG,7.00E+00,x1
+CYL 4 Fuel Balance Correction 6.7L,FBC 4,22098D,(((SIGNED(B)<16)+(C<8)+D)/128)/1000,0,100,MG,7.00E+00,x1
+CYL 5 Fuel Balance Correction 6.7L,FBC 5,2211D3,(((SIGNED(B)<16)+(C<8)+D)/128)/1000,0,100,MG,7.00E+00,x1
+CYL 6 Fuel Balance Correction 6.7L,FBC 6,22048F,(((SIGNED(B)<16)+(C<8)+D)/128)/1000,0,100,MG,7.00E+00,x1
+CYL 7 Fuel Balance Correction 6.7L,FBC 7,2204A6,(((SIGNED(B)<16)+(C<8)+D)/128)/1000,0,100,MG,7.00E+00,x1
+CYL 8 Fuel Balance Correction 6.7L,FBC 8,2204A5,(((SIGNED(B)<16)+(C<8)+D)/128)/1000,0,100,MG,7.00E+00,x1
+CYL 1 Fuel Quantity 6.7L,CYL Q 1,2204AA,(((SIGNED(B)<16)+(C<8)+D)/128)/1000,0,100,MG,7.00E+00,x1
+CYL 2 Fuel Quantity 6.7L,CYL Q 2,2204AB,(((SIGNED(B)<16)+(C<8)+D)/128)/1000,0,100,MG,7.00E+00,x1
+CYL 3 Fuel Quantity 6.7L,CYL Q 3,2204AC,(((SIGNED(B)<16)+(C<8)+D)/128)/1000,0,100,MG,7.00E+00,x1
+CYL 4 Fuel Quantity 6.7L,CYL Q 4,2204AD,(((SIGNED(B)<16)+(C<8)+D)/128)/1000,0,100,MG,7.00E+00,x1
+CYL 5 Fuel Quantity 6.7L,CYL Q 5,2204AE,(((SIGNED(B)<16)+(C<8)+D)/128)/1000,0,100,MG,7.00E+00,x1
+CYL 6 Fuel Quantity 6.7L,CYL Q 6,2204AF,(((SIGNED(B)<16)+(C<8)+D)/128)/1000,0,100,MG,7.00E+00,x1
+CYL 7 Fuel Quantity 6.7L,CYL Q 7,2204B0,(((SIGNED(B)<16)+(C<8)+D)/128)/1000,0,100,MG,7.00E+00,x1
+CYL 8 Fuel Quantity 6.7L,CYL Q 8,2204B1,(((SIGNED(B)<16)+(C<8)+D)/128)/1000,0,100,MG,7.00E+00,x1
+DEF Level  6.7L,DEF,220487,A/4,0,100,L,7.00E+00,x1
+Diesel Particulate Filter Pressure 6.7L,DPFP,22F47A,((D<8)+E)/100,0,100,KPA,7.00E+00,x1
+Distance Since Last Complete Regeneration 6.7L,DSLR (DIA) 6.7L,220434,((A<16)+(B<8)+C)*0.24,0,100,Miles,7.00E+00,x1
+DPF Distance Since Last Complete Regeneration Calc 6.7L,DSLR(c) 6.7L,,(Val{Distance Since Last Complete Regeneration 6.7L}+(Val{Trip Distance}*.621371)),0,100,Miles,,x1
+DPF Regen Avg Distance 6.7L,DSLRC AVG,22F48B,(F<8)+G,0,100,KM,7.00E+00,x1
+DPF Regen Status 6.7L,Regen,22F48B,{B:0},0,100,ON/OFF,7.00E+00,x1
+DPF Soot Level Percentage 6.7L,Soot %,22042C,((((A*256)+B)*(100/65535))-1)/1.75*100,0,100,%,7.00E+00,x1
+Engine Coolant Temperature ECT 1 6.7L,ECT 1,105,A-40,0,400,C,TCM,x1
+Engine Coolant Temperature ECT 2 6.7L,ECT 2,22F467,C-40,0,400,C,7.00E+00,x1
+Engine Oil Temperature Sensor 6.7L,EOT,22F45C,A-40,0,400,C,7.00E+00,x1
+Exhaust Gas Temperature Sensor Post DPF - EGT 14 6.7L,EGT14,22F478,(((H*256)+I)*0.18)-40.0,0,100,F,7.00E+00,x1
+Exhaust Gas Temperature Sensor Post SCR/Pre DPF -EGT 12 6.7L,EGT12,22F478,(((D*256)+E)*0.18)-40.0,0,100,F,7.00E+00,x1
+Exhaust Gas Temperature Sensor Post Turbo EGT11 6.7L,EGT11,22F478,(((B*256)+C)*0.18)-40.0,0,100,F,7.00E+00,x1
+Exhaust Gas Temperature Sensor Pre DPF - EGT 13 6.7L,EGT13,22F478,(((F*256)+G)*0.18)-40.0,0,100,F,7.00E+00,x1
+Exhaust Back Pressure 6.7L,EBP,22F473,((B<8)+C)/100,0,100,KPA,7.00E+00,x1
+Low Side Fuel Rail Pressure 6.7,FRPL,22064E,((A*256)+B)/2,0,100,KPA,7.00E+00,x1
+Fuel Rail Pressure 6.7,FRP,22F46D,((D<16)+(E<8)+F)/2560,0,100,BAR,7.00E+00,x1
+Fuel Rail Pressure Control 6.7,FRPC,2203C3,A/2,0,100,%,7.00E+00,x1
+Transmission Gear Indicator 6.7L,Gear,2.21E+14,A,0,100,,,x1
+Glow Plug Commanded Status 6.7L,Glow Plug,220416,A-4,0,100,ON/OFF,7.00E+00,x1
+Intake Air Temperature 1 6.7L,IAT1,22F468,B-40,0,100,C,7.00E+00,x1
+Intake Air Temperature 2 6.7L,IAT2,22F477,B-40,0,100,C,7.00E+00,x1
+Distance Since Last Oil Change 6.7L,DSLOC,220542,((A*256)+B),0,100,KM,7.00E+00,x1
+Oil Life 6.7l,OIL %,22054B,A,0,100,%,7.00E+00,x1
+TPMS Drivers Front Pressure 6.7L,LF TIRE PRES,222813,((A*256)+B)/3+22/3,0,100,KPA,726,x1
+TPMS Passenger Front Pressure 6.7L,RF TIRE PRES,222814,((A*256)+B)/3+22/3,0,100,KPA,726,x1
+TPMS Passenger Rear Pressure 6.7L,RR TIRE PRES,222815,((A*256)+B)/3+22/3,0,100,KPA,726,x1
+TPMS Drivers Rear Pressure 6.7L,LR TIRE PRES,222816,((A*256)+B)/3+22/3,0,100,KPA,726,x1
+Transmission Fluid Temperature Sensor 6.7L,TFT,221E1C,((SIGNED(A)*256)+B)*(5/80),0,400,C,7.00E+01,x1
